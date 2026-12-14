@@ -5,15 +5,15 @@ public class SubData {
     public static enum Team {
         RED,
         BLUE,
-        UNDEFINED,
-        NONE
+        NONE,
+        UNDEFINED
     }
 
     public enum Blame {
         AUTO,
         TELEOP,
-        UNDEFINED,
-        MISC
+        MISC,
+        UNDEFINED
     }
 
     public static Team team = Team.UNDEFINED;
@@ -30,6 +30,7 @@ public class SubData {
         return team;
     }
 
+    // Used to check whether the team color was set automatically or during TeleOP
     public static Blame getTeamBlame() {
         return blame;
     }
