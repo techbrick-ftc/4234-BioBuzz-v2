@@ -1,0 +1,109 @@
+package org.firstinspires.ftc.teamcode.Auto;
+
+import com.pedropathing.api.Paths;
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.util.ElapsedTime;
+
+import org.firstinspires.ftc.teamcode.PedroPathing.Constants;
+
+@Autonomous(name = "Go In A Circle Indefinitely", group = "Autonomous")
+public class GoInACircleIndefinatly extends LinearOpMode {
+
+    private final PoseFactory poseFactory = PoseFactory.degrees();
+
+    private final Pose start = poseFactory.of(43.2884, 13.3522, 170);
+    private final Pose end = poseFactory.of(43.2884, 13.3522, 170);
+    private final Pose path1Control1 = poseFactory.of(20.9336, 11.3604, 0);
+    private final Pose path1Control2 = poseFactory.of(14.4532, 43.6601, 0);
+    private final Pose path1Control3 = poseFactory.of(64.7974, 47.4318, 0);
+    private final Pose path1Control4 = poseFactory.of(80.4244, 13.9998, 0);
+
+    @Override
+    public void runOpMode() throws InterruptedException {
+        Follower follower = Constants.create(hardwareMap);
+        follower.setPose(start);
+
+        Path circlePath = Paths.curve(start, path1Control1, path1Control2, path1Control3, path1Control4, end)
+                .linear(start, end);
+
+        telemetry.addLine("Initialized. Ready to start circle consistency test.");
+        telemetry.update();
+
+        waitForStart();
+
+        follower.setPose(start);
+
+        ElapsedTime totalTimer = new ElapsedTime();
+        totalTimer.reset();
+
+        final double MAX_RUN_TIME_SECONDS = 30 * 60; // 30 minutes
+        final double PAUSE_DURATION_SECONDS = 30;     // 30 seconds
+        final int LAPS_PER_CYCLE = 5;
+
+        int totalLapsCompleted = 0;
+        int currentCycle = 1;
+
+        while (opModeIsActive() && totalTimer.seconds() < MAX_RUN_TIME_SECONDS) {
+            // Run 5 laps in this cycle
+            for (int lap = 1; lap <= LAPS_PER_CYCLE; lap++) {
+                if (!opModeIsActive() || totalTimer.seconds() >= MAX_RUN_TIME_SECONDS) {
+                    break;
+                }
+
+                follower.follow(circlePath);
+
+                while (opModeIsActive() && follower.isBusy() && totalTimer.seconds() < MAX_RUN_TIME_SECONDS) {
+                    follower.update();
+
+                    telemetry.addData("Status", "Following Circle Path");
+                    telemetry.addData("Cycle", currentCycle);
+                    telemetry.addData("Lap in Cycle", lap + " / " + LAPS_PER_CYCLE);
+                    telemetry.addData("Total Laps Completed", totalLapsCompleted);
+                    telemetry.addData("Elapsed Time (s)", "%.1f / 1800.0s", totalTimer.seconds());
+                    telemetry.addData("Pose X", follower.localizer.pose().x());
+                    telemetry.addData("Pose Y", follower.localizer.pose().y());
+                    telemetry.addData("Pose Heading (deg)", Math.toDegrees(follower.localizer.pose().heading()));
+                    telemetry.update();
+                }
+
+                if (opModeIsActive() && totalTimer.seconds() < MAX_RUN_TIME_SECONDS) {
+                    totalLapsCompleted++;
+                }
+            }
+
+            // After 5 laps, pause for 30 seconds if opmode is still active and 30m limit not reached
+            if (opModeIsActive() && totalTimer.seconds() < MAX_RUN_TIME_SECONDS) {
+                ElapsedTime pauseTimer = new ElapsedTime();
+                pauseTimer.reset();
+
+                follower.hold(end);
+
+                while (opModeIsActive() && pauseTimer.seconds() < PAUSE_DURATION_SECONDS && totalTimer.seconds() < MAX_RUN_TIME_SECONDS) {
+                    follower.update();
+
+                    telemetry.addData("Status", "Pausing (30s break between cycles)");
+                    telemetry.addData("Pause Progress (s)", "%.1f / 30.0s", pauseTimer.seconds());
+                    telemetry.addData("Cycle Completed", currentCycle);
+                    telemetry.addData("Total Laps Completed", totalLapsCompleted);
+                    telemetry.addData("Elapsed Time (s)", "%.1f / 1800.0s", totalTimer.seconds());
+                    telemetry.addData("Pose X", follower.localizer.pose().x());
+                    telemetry.addData("Pose Y", follower.localizer.pose().y());
+                    telemetry.addData("Pose Heading (deg)", Math.toDegrees(follower.localizer.pose().heading()));
+                    telemetry.update();
+                }
+
+                currentCycle++;
+            }
+        }
+
+        telemetry.addData("Status", "Test Finished");
+        telemetry.addData("Total Laps Completed", totalLapsCompleted);
+        telemetry.addData("Total Run Time (s)", "%.1f", totalTimer.seconds());
+        telemetry.update();
+    }
+}
