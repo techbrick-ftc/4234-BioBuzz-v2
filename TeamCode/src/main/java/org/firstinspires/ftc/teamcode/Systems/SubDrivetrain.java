@@ -10,10 +10,6 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 public class SubDrivetrain {
 
-    private final DcMotorEx frontRight;
-    private final DcMotorEx frontLeft;
-    private final DcMotorEx backRight;
-    private final DcMotorEx backLeft;
     private final GoBildaPinpointDriver pinpoint;
 
     private double offset;
@@ -26,10 +22,10 @@ public class SubDrivetrain {
     public SubDrivetrain(HardwareMap hardwareMap, final double offsetIMU) {
 
         // Motor Definitions
-        frontRight = hardwareMap.get(DcMotorEx.class, "frontRight");
-        frontLeft = hardwareMap.get(DcMotorEx.class, "frontLeft");
-        backRight = hardwareMap.get(DcMotorEx.class, "backRight");
-        backLeft = hardwareMap.get(DcMotorEx.class, "backLeft");
+        DcMotorEx frontRight = hardwareMap.get(DcMotorEx.class, "frontRight");
+        DcMotorEx frontLeft = hardwareMap.get(DcMotorEx.class, "frontLeft");
+        DcMotorEx backRight = hardwareMap.get(DcMotorEx.class, "backRight");
+        DcMotorEx backLeft = hardwareMap.get(DcMotorEx.class, "backLeft");
 
         // Directions
         frontRight.setDirection(DcMotorSimple.Direction.FORWARD);
