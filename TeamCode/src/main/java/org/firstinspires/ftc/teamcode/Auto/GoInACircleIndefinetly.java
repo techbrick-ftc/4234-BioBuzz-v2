@@ -97,7 +97,7 @@ public class GoInACircleIndefinetly extends LinearOpMode {
                 }
             }
 
-            // After 5 laps, pause for 15 seconds if opmode is still active and 30m limit not reached
+            // After 5 laps, pause for 2 seconds if opmode is still active and 30m limit not reached
             if (opModeIsActive() && totalTimer.seconds() < MAX_RUN_TIME_SECONDS) {
                 ElapsedTime pauseTimer = new ElapsedTime();
                 pauseTimer.reset();
@@ -107,8 +107,8 @@ public class GoInACircleIndefinetly extends LinearOpMode {
                 while (opModeIsActive() && pauseTimer.seconds() < PAUSE_DURATION_SECONDS && totalTimer.seconds() < MAX_RUN_TIME_SECONDS) {
                     follower.update();
 
-                    telemetry.addData("Status", "Pausing (15s break between cycles)");
-                    telemetry.addData("Pause Progress (s)", "%.1f / 15.0s", pauseTimer.seconds());
+                    telemetry.addData("Status", "Pausing (2s break between cycles)");
+                    telemetry.addData("Pause Progress (s)", "%.1f / 2.0s", pauseTimer.seconds());
                     telemetry.addData("Cycle Completed", currentCycle);
                     telemetry.addData("Total Laps Completed", totalLapsCompleted);
                     telemetry.addData("Elapsed Time (s)", "%.1f / 1800.0s", totalTimer.seconds());
