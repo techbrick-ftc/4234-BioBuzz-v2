@@ -12,11 +12,11 @@ import org.firstinspires.ftc.teamcode.PedroPathing.procedures.Tests;
 
 public class Tuning {
 
+    // Tuners go brrr :3
     @Tuner
     public static Procedure mecanumTuner() {
         return new MecanumTuner();
     }
-    // Tuners go brrr :3
 
     @Tuner
     public static Procedure tests() {
