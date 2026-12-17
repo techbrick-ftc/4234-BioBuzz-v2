@@ -74,14 +74,19 @@ public class SubDrivetrain {
         pow = CRAWL_SPEED;
     }
 
+    public void customPow(double customPower) {
+        pow = customPower;
+    }
 
     // IMU methods
     public double getIMU() {
+        // TODO: See if pinpoint.update() needs calling here
         pinpoint.update();
         return pinpoint.getHeading(AngleUnit.RADIANS) - offset;
     }
 
     public double getRawIMU() {
+        // TODO: See if pinpoint.update() needs calling here
         pinpoint.update();
         return pinpoint.getHeading(AngleUnit.RADIANS);
     }
