@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.Systems;
 
 public class SubData {
 
+    public static double robotHeadingAng = 0; // TODO: May need to change to Math.PI/2
+
     public enum Team {
         RED,
         BLUE,
@@ -16,6 +18,7 @@ public class SubData {
         UNDEFINED
     }
 
+    // TODO: The seesaw will always start with the same side up for both colors, so it may be possible to set this to a non-undefined val by default
     public enum Seesaw {
         GARDEN_SIDE_UP,
         LOADING_ZONE_SIDE_UP,
@@ -43,12 +46,22 @@ public class SubData {
         return blame;
     }
 
+    // Methods for storing saw position
     public static void setSaw(Seesaw saw) {
         SubData.seesaw = saw;
     }
 
     public static Seesaw getSaw() {
         return seesaw;
+    }
+
+    // Methods for storing robot pose from auto (note: pose data is stored by PinPoint persistently, so this may not be entirely necessary)
+    public static void saveHeading(double heading) {
+        robotHeadingAng = heading;
+    }
+
+    public static double recallHeading() {
+        return robotHeadingAng;
     }
 
 }
