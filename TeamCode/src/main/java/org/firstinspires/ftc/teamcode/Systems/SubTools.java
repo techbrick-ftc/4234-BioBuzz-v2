@@ -1,8 +1,11 @@
 package org.firstinspires.ftc.teamcode.Systems;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad1;
+
+import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-
+import org.firstinspires.ftc.teamcode.Systems.SubTurret;
 public class SubTools {
 
     public SubTools() {
@@ -10,7 +13,7 @@ public class SubTools {
     }
 
     public static void T1TurretTest(HardwareMap hardwareMap, Telemetry telemetry) {
-
+        SubTurret.turretTo(gamepad1.left_stick_x * 90.0, hardwareMap);
     }
 
     public static void T2PersistenceTest(HardwareMap hardwareMap, Telemetry telemetry) {
