@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.TeleOP;
 
+import org.firstinspires.ftc.teamcode.Systems.SubTools;
+
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -8,6 +10,7 @@ public class RunDebugUtils extends LinearOpMode {
 
     private int optionIndex;
 
+    // Utils are accessed from this array with each tool assigned a value starting at 0, see SubTools.java
     final private String[] options = {
         "Turret Position Testing",
         "Auto Data Persistence Test"
@@ -43,22 +46,31 @@ public class RunDebugUtils extends LinearOpMode {
         }
 
         waitForStart();
-        while (opModeIsActive()) {
 
-            switch (optionIndex) {
-            case 1:
-                // Program 1
-                sleep(1);
-                break;
-            case 2:
-                break;
-            case 3:
-                break;
-            default:
-                break;
+        switch (optionIndex) {
+        case 0:
+            while (opModeIsActive()) {
+                SubTools.T1TurretTest(hardwareMap, telemetry);
             }
+            break;
+        case 1:
+            while (opModeIsActive()) {
 
+            }
+            break;
+        case 2:
+            while (opModeIsActive()) {
 
+            }
+            break;
+        default:
+            while (opModeIsActive()) {
+
+            }
+            break;
         }
+
+
+
     }
 }
