@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 public class RunDebugUtils extends LinearOpMode {
 
     private int optionIndex;
+    private boolean runSelected = false;
 
     // Utils are accessed from this array with each tool assigned a value starting at 0, see SubTools.java
     final private String[] options = {
@@ -21,21 +22,28 @@ public class RunDebugUtils extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
 
-        while (!isStopRequested()) {
+        while (!isStopRequested() && !runSelected) {
             if (gamepad1.dpadLeftWasPressed()) {
                 optionIndex = Math.floorMod((optionIndex - 1), optionsCount);
             } else if (gamepad1.dpadRightWasPressed()) {
                 optionIndex = Math.floorMod((optionIndex + 1), optionsCount);
             }
 
+            if (gamepad1.xWasReleased()) {
+                runSelected = true;
+            }
+
             telemetry.addLine("This OPMode contains debug tools and testing sub-programs.");
-            telemetry.addLine("Use the DPad to select a program, press '▶' to run.");
+            telemetry.addLine("Use the DPad to select a program, press X to confirm selection, then press ▶ to run.");
             telemetry.addLine();
             telemetry.addData("Currently selected:", options[optionIndex]);
 
             telemetry.update();
 
         }
+
+        telemetry.addLine(String.join("", "Press ▶ to run ", options[optionIndex], ". Press ⏹ to cancel."));
+        telemetry.update();
 
         waitForStart();
 
