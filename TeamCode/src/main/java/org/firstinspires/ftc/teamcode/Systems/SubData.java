@@ -37,7 +37,7 @@ public class SubData {
         SubData.blame = blame;
     }
 
-    public static Team recallTeam() {
+    public static Team getTeam() {
         return team;
     }
 
