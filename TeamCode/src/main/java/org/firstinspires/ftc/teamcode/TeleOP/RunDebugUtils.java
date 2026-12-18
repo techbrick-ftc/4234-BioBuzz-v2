@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 @TeleOp(name = "Utils and Testing")
-public class DebugUtils extends LinearOpMode {
+public class RunDebugUtils extends LinearOpMode {
 
     private int optionIndex;
 
@@ -39,6 +39,25 @@ public class DebugUtils extends LinearOpMode {
             telemetry.addData("Currently selected:", options[optionIndex]);
 
             telemetry.update();
+
+        }
+
+        waitForStart();
+        while (opModeIsActive()) {
+
+            switch (optionIndex) {
+            case 1:
+                // Program 1
+                sleep(1);
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            default:
+                break;
+            }
+
 
         }
     }
